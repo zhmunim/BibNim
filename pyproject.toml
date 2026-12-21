@@ -9,7 +9,7 @@ description = "Bibliometric analysis and systematic literature review toolkit fo
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
-authors = [{ name = "Professor Munim" }]
+authors = [{ name = "Professor Ziaul Haque Munim" }]
 keywords = ["bibliometrics", "scientometrics", "systematic review", "PRISMA", "OpenAlex", "Scopus", "Web of Science"]
 classifiers = [
     "Development Status :: 3 - Alpha",
