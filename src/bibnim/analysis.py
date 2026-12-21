@@ -63,8 +63,11 @@ def analyze(
         networks.node_table(G).to_csv(T(f"network_{name}"), index=False)
         plots.network(G, F(f"network_{name}"), titles[name],
                       size_attr={"coupling": "citations", "cocitation": "citations"}.get(name, "occurrences"))
-        networks.to_gephi(G, out / "networks" / f"{name}.gexf")
-        networks.to_vosviewer(G, out / "networks" / f"{name}_vos_map.txt", out / "networks" / f"{name}_vos_network.txt")
+        try:  # an export problem must never stop the analysis
+            networks.to_gephi(G, out / "networks" / f"{name}.gexf")
+            networks.to_vosviewer(G, out / "networks" / f"{name}_vos_map.txt", out / "networks" / f"{name}_vos_network.txt")
+        except Exception as e:  # noqa: BLE001
+            print(f"Warning: could not export the {name} network for Gephi/VOSviewer ({e}). The analysis continues.")
     res["graphs"] = graphs
 
     if bc_members and cc_members:

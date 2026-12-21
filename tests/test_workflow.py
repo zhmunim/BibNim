@@ -86,3 +86,11 @@ def test_review_prisma(demo_dir, tmp_path):
     rv.plot_prisma(tmp_path / "prisma.png")
     rv.save(tmp_path / "proj")
     assert Review.load(tmp_path / "proj").prisma_counts() == p
+
+
+def test_analysis_with_missing_years(demo_dir, tmp_path):
+    c = prepare([demo_dir / "scopus.csv", demo_dir / "savedrecs.txt"], tmp_path / "p")
+    for r in c.records[::7]:
+        r.year = None  # e.g. WoS early-access records
+    res = analyze(c, tmp_path / "a")
+    assert (tmp_path / "a" / "networks" / "coupling.gexf").exists() and len(res["clusters"]) >= 1

@@ -265,3 +265,29 @@ def test_local_citations():
 def test_copyright_no_false_positive():
     t = "We compare 2019 elsevier data with the rest. Firms use (c) clauses. Then we conclude."
     assert strip_copyright(t) == t
+
+
+def test_gephi_export_with_missing_years(tmp_path):
+    import networkx as nx
+
+    from bibnim.networks import to_gephi
+    G = nx.Graph()
+    G.add_node("a", year=2020, title="x", cluster=1)
+    G.add_node("b", year=None, title="", cluster=1)
+    G.add_edge("a", "b", weight=1)
+    to_gephi(G, tmp_path / "g.gexf")
+    assert (tmp_path / "g.gexf").stat().st_size > 0
+
+
+def test_wos_early_access_year(tmp_path):
+    p = tmp_path / "ea.txt"
+    p.write_text(WOS_TXT.replace("PY 2021\n", "EA DEC 2020\n"), encoding="utf-8")
+    assert read_file(p)[0].year == 2020
+
+
+def test_read_files_skips_unknown(tmp_path, capsys):
+    from bibnim.io import read_files
+    (tmp_path / "scopus.csv").write_text(SCOPUS_CSV, encoding="utf-8")
+    (tmp_path / "results.xlsx").write_bytes(b"PK\x03\x04 not an export")
+    c = read_files(sorted(tmp_path.iterdir()))
+    assert len(c) == 1 and "Skipped results.xlsx" in capsys.readouterr().out

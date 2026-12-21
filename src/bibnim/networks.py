@@ -228,12 +228,31 @@ def to_vosviewer(G: nx.Graph, map_path: str | Path, network_path: str | Path, we
             fh.write(f"{ids[a]}\t{ids[b]}\t{d.get(weight, 1)}\n")
 
 
+def _clean_attributes(G: nx.Graph) -> nx.Graph:
+    """Make node and edge attributes safe for GEXF/GraphML: drop empty values, and turn an
+    attribute into text when its values mix types (e.g. a year that is missing for some records)."""
+    H = G.copy()
+    for items in (list(H.nodes(data=True)), [(e[:2], e[2]) for e in H.edges(data=True)]):
+        kinds: dict[str, set] = {}
+        for _, d in items:
+            for k, v in list(d.items()):
+                if v is None or v == "" or (isinstance(v, float) and v != v):
+                    del d[k]
+                    continue
+                if hasattr(v, "item"):  # numpy scalar -> Python scalar
+                    v = d[k] = v.item()
+                if not isinstance(v, (str, int, float, bool)):
+                    v = d[k] = str(v)
+                kinds.setdefault(k, set()).add(type(v))
+        mixed = {k for k, t in kinds.items() if len(t) > 1}
+        for _, d in items:
+            for k in mixed & d.keys():
+                d[k] = str(d[k])
+    return H
+
+
 def to_gephi(G: nx.Graph, path: str | Path) -> None:
     """Write .gexf or .graphml for Gephi / Cytoscape."""
-    H = G.copy()
-    for _, d in H.nodes(data=True):
-        for k, v in list(d.items()):
-            if v is None:
-                d[k] = ""
+    H = _clean_attributes(G)
     path = Path(path)
     (nx.write_graphml if path.suffix == ".graphml" else nx.write_gexf)(H, path)

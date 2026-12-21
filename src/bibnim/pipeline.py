@@ -8,7 +8,7 @@ import pandas as pd
 
 from .clean import clean_corpus, load_thesaurus, suggest_synonyms
 from .dedup import deduplicate
-from .io import read_file
+from .io import read_file, read_files
 from .models import Corpus
 from .quality import quality_report
 
@@ -35,11 +35,12 @@ def prepare(
     """
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    items = inputs.items() if isinstance(inputs, dict) else [(p, None) for p in inputs]
-
-    raw = Corpus()
-    for path, fmt in items:
-        raw = raw + read_file(path, fmt)
+    if isinstance(inputs, dict):
+        raw = Corpus()
+        for path, fmt in inputs.items():
+            raw = raw + read_file(path, fmt)
+    else:
+        raw = read_files(inputs)  # skips files that are not exports, with a warning
 
     th = load_thesaurus(thesaurus) if thesaurus else None
     audit1 = clean_corpus(raw, thesaurus=th)

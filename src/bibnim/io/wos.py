@@ -50,6 +50,9 @@ def read_wos_txt(path: str | Path) -> Corpus:
         affs = _affiliations(t.get("C1", []))
         tc = j("TC") or j("Z9")
         py = j("PY")
+        if not py.isdigit():  # Early Access articles: year only in EA (e.g. "DEC 2020") or PD
+            m = re.search(r"\b(19|20)\d{2}\b", j("EA") or j("PD"))
+            py = m.group(0) if m else ""
         records.append(
             Record(
                 title=j("TI"),

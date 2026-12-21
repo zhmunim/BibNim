@@ -8,7 +8,7 @@ from .models import Corpus, Record
 from .pipeline import prepare
 from .review import Review
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "Corpus", "Record", "Review", "read_file", "read_files", "search_openalex", "write_ris",
