@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use bibnim, please cite it as below."
+title: "bibnim: cleaning, merging and mapping bibliographic data for bibliometric and systematic literature reviews"
+type: software
+authors:
+  - family-names: Munim
+    given-names: Ziaul Haque
+version: 0.3.0
+date-released: 2026-12-21
+license: MIT
+repository-code: "https://github.com/zhmunim/BibNim"
+keywords:
+  - bibliometrics
+  - scientometrics
+  - systematic literature review
+  - science mapping
+  - Scopus
+  - Web of Science
+  - OpenAlex
