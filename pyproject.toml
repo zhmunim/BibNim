@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bibnim"
+version = "0.1.0"
+description = "Bibliometric analysis and systematic literature review toolkit for Python"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Professor Munim" }]
+keywords = ["bibliometrics", "scientometrics", "systematic review", "PRISMA", "OpenAlex", "Scopus", "Web of Science"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "pandas>=2.0",
+    "networkx>=3.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "requests>=2.28",
+    "rapidfuzz>=3.0",
+    "typer>=0.12",
+    "tabulate>=0.9",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-cov", "ruff"]
+
+[project.scripts]
+bibnim = "bibnim.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/zhmunim/BibNim"
+Source = "https://github.com/zhmunim/BibNim"
+Issues = "https://github.com/zhmunim/BibNim/issues"
+Colab = "https://colab.research.google.com/github/zhmunim/BibNim/blob/main/notebooks/bibnim_colab_quickstart.ipynb"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bibnim"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 145
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E731", "E701", "E702"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
